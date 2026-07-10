@@ -144,7 +144,7 @@ function OrangeButton({
   className?: string;
 }) {
   const base =
-    "inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-all duration-300";
+    "inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 sm:px-6 sm:text-sm";
   const styles =
     variant === "solid"
       ? "bg-brand-orange text-white hover:bg-brand-orange-hover hover:scale-105"
@@ -159,14 +159,14 @@ function OrangeButton({
 
 function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-brand-dark/90 backdrop-blur-md">
-      <div className="section-padding mx-auto flex h-16 max-w-7xl items-center justify-between lg:h-20">
-        <Link href="#home" className="group shrink-0">
-          <p className="heading-display text-lg leading-none text-white lg:text-xl">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-brand-dark/95 backdrop-blur-md supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
+      <div className="section-padding mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 sm:h-16 lg:h-20">
+        <Link href="#home" className="min-w-0 shrink">
+          <p className="heading-display truncate text-base leading-none text-white sm:text-lg lg:text-xl">
             Christina Granville
           </p>
           <p
-            className="text-xs text-brand-orange lg:text-sm"
+            className="truncate text-[11px] text-brand-orange sm:text-xs lg:text-sm"
             style={{ fontFamily: "var(--font-pacifico)" }}
           >
             Ms. Basketball
@@ -185,11 +185,12 @@ function Header() {
           ))}
         </nav>
 
-        <OrangeButton href="#contact" className="hidden text-xs sm:inline-flex xl:inline-flex">
-          Book Christina <ArrowRight size={16} />
-        </OrangeButton>
-
-        <MobileNav />
+        <div className="flex shrink-0 items-center gap-2">
+          <OrangeButton href="#contact" className="hidden xl:inline-flex">
+            Book Christina <ArrowRight size={16} />
+          </OrangeButton>
+          <MobileNav />
+        </div>
       </div>
     </header>
   );
@@ -204,48 +205,65 @@ function Hero() {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen pt-16 lg:pt-20">
-      <div className="section-padding mx-auto grid max-w-7xl gap-8 py-12 lg:grid-cols-[1fr_auto] lg:items-center lg:py-20">
-        <div className="relative z-10 animate-fade-up">
+    <section id="home" className="relative pt-14 sm:pt-16 lg:min-h-screen lg:pt-20">
+      <div className="section-padding mx-auto grid max-w-7xl gap-8 py-8 sm:py-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:py-20">
+        <div className="relative z-10 animate-fade-up order-2 lg:order-1">
           <p
-            className="mb-2 text-3xl text-brand-orange md:text-4xl lg:text-5xl"
+            className="mb-2 text-2xl text-brand-orange sm:text-3xl md:text-4xl lg:text-5xl"
             style={{ fontFamily: "var(--font-pacifico)" }}
           >
             Ms. Basketball
           </p>
-          <h1 className="heading-display text-5xl leading-[0.95] text-white md:text-7xl lg:text-8xl">
+          <h1 className="heading-display text-[2.65rem] leading-[0.92] text-white sm:text-5xl md:text-7xl lg:text-8xl">
             The Face of
             <br />
             <span className="text-brand-orange">Basketball</span>
             <br />
             Culture.
           </h1>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/70 md:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70 sm:mt-6 md:text-base">
             Athlete. Host. Storyteller. Brand Partner. Christina Granville brings
             energy, authenticity, and star power to every court, stage, and
             screen she touches.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <OrangeButton href="#contact">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
+            <OrangeButton href="#contact" className="w-full sm:w-auto">
               Book Christina <ArrowRight size={16} />
             </OrangeButton>
-            <OrangeButton href="#media" variant="outline">
+            <OrangeButton href="#media" variant="outline" className="w-full sm:w-auto">
               <Play size={16} fill="currentColor" /> Watch Reel
             </OrangeButton>
           </div>
         </div>
 
-        <div className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-sm lg:aspect-[3/4] lg:w-[420px]">
+        <div className="relative order-1 lg:order-2">
+          <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-sm sm:max-w-lg lg:mx-0 lg:aspect-[3/4] lg:max-w-none lg:w-[420px]">
             <Image
               src="/images/hero-main.jpg"
               alt="Christina Granville hosting with ESPN microphone"
               fill
               className="object-cover object-top"
               priority
-              sizes="(max-width: 1024px) 100vw, 420px"
+              sizes="(max-width: 1024px) 90vw, 420px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent" />
+          </div>
+
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:hidden">
+            {galleryImages.map((src, i) => (
+              <div
+                key={src}
+                className="relative h-14 w-14 shrink-0 overflow-hidden border-2 border-brand-orange/50 sm:h-16 sm:w-16"
+              >
+                <Image
+                  src={src}
+                  alt={`Gallery ${i + 1}`}
+                  fill
+                  className="object-cover"
+                  sizes="64px"
+                />
+              </div>
+            ))}
           </div>
 
           <div className="absolute -right-2 top-1/2 hidden -translate-y-1/2 flex-col gap-2 lg:flex xl:-right-16">
@@ -298,14 +316,17 @@ function TrustBar() {
 
 function StatsBar() {
   return (
-    <section className="bg-brand-light py-10">
-      <div className="section-padding mx-auto grid max-w-7xl grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-        {STATS.map((stat) => (
-          <div key={stat.label} className="text-center">
-            <p className="heading-display text-3xl text-brand-orange md:text-4xl">
+    <section className="bg-brand-light py-8 sm:py-10">
+      <div className="section-padding mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-6 sm:gap-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+        {STATS.map((stat, index) => (
+          <div
+            key={stat.label}
+            className={`text-center ${index === STATS.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+          >
+            <p className="heading-display text-2xl text-brand-orange sm:text-3xl md:text-4xl">
               {stat.value}
             </p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-brand-dark/70">
+            <p className="mt-1 px-1 text-[10px] font-semibold uppercase leading-snug tracking-wide text-brand-dark/70 sm:text-xs sm:tracking-wider">
               {stat.label}
             </p>
           </div>
@@ -317,7 +338,7 @@ function StatsBar() {
 
 function AboutSection() {
   return (
-    <section id="about" className="section-padding mx-auto max-w-7xl py-20">
+    <section id="about" className="section-padding mx-auto max-w-7xl py-12 sm:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div className="group relative aspect-video overflow-hidden rounded-sm">
           <Image
@@ -338,7 +359,7 @@ function AboutSection() {
         </div>
 
         <div>
-          <h2 className="heading-display text-4xl leading-tight text-white md:text-5xl">
+          <h2 className="heading-display text-3xl leading-tight text-white sm:text-4xl md:text-5xl">
             Athlete. Host.
             <br />
             Storyteller.{" "}
@@ -368,7 +389,7 @@ function AboutSection() {
 
 function ServicesSection() {
   return (
-    <section id="services" className="section-padding mx-auto max-w-7xl py-20">
+    <section id="services" className="section-padding mx-auto max-w-7xl py-12 sm:py-20">
       <div className="mb-12 text-center">
         <p className="heading-display text-xs tracking-[0.3em] text-brand-orange">
           What I Do
@@ -382,7 +403,7 @@ function ServicesSection() {
         {SERVICES.map((service) => (
           <div
             key={service.title}
-            className="group relative min-h-[320px] overflow-hidden"
+            className="group relative min-h-[280px] overflow-hidden sm:min-h-[320px]"
           >
             <Image
               src={service.image}
@@ -392,7 +413,7 @@ function ServicesSection() {
               sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
-            <div className="relative flex h-full flex-col justify-end p-8">
+            <div className="relative flex h-full flex-col justify-end p-5 sm:p-8">
               <span className="heading-display text-5xl text-brand-orange/30">
                 {service.num}
               </span>
@@ -425,7 +446,7 @@ function ServicesSection() {
 
 function BrandsSection() {
   return (
-    <section id="brands" className="bg-brand-charcoal py-20">
+    <section id="brands" className="bg-brand-charcoal py-12 sm:py-20">
       <div className="section-padding mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:items-start">
           <div>
@@ -447,11 +468,11 @@ function BrandsSection() {
             </OrangeButton>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-thin">
+          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory lg:overflow-visible">
             {PARTNERSHIP_IMAGES.map((img, i) => (
               <div
                 key={i}
-                className="relative h-64 w-48 shrink-0 overflow-hidden md:h-80 md:w-64"
+                className="relative h-56 w-44 shrink-0 snap-start overflow-hidden sm:h-64 sm:w-48 md:h-80 md:w-64"
               >
                 <Image
                   src={img.src}
@@ -481,7 +502,7 @@ function BrandsSection() {
 
 function ContentSection() {
   return (
-    <section id="content" className="section-padding mx-auto max-w-7xl py-20">
+    <section id="content" className="section-padding mx-auto max-w-7xl py-12 sm:py-20">
       <div className="grid gap-8 lg:grid-cols-3">
         <div>
           <h3 className="heading-display text-2xl text-white">Latest Content</h3>
@@ -578,7 +599,7 @@ function ContentSection() {
 
 function ShopSection() {
   return (
-    <section id="shop" className="bg-brand-charcoal py-20">
+    <section id="shop" className="bg-brand-charcoal py-12 sm:py-20">
       <div className="section-padding mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -597,11 +618,11 @@ function ShopSection() {
           </OrangeButton>
         </div>
 
-        <div className="mt-10 flex gap-6 overflow-x-auto pb-4">
+        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-6">
           {SHOP_ITEMS.map((item) => (
             <div
               key={item.name}
-              className="group w-48 shrink-0 border border-white/10 bg-brand-dark transition-colors hover:border-brand-orange/50 md:w-56"
+              className="group w-44 shrink-0 snap-start border border-white/10 bg-brand-dark transition-colors hover:border-brand-orange/50 sm:w-48 md:w-56"
             >
               <div className="flex aspect-square items-center justify-center bg-brand-gray transition-colors group-hover:bg-brand-orange/10">
                 <ShopProductIcon type={item.icon} />
@@ -635,12 +656,12 @@ function PreFooterCTA() {
   ];
 
   return (
-    <section className="border-y border-brand-orange/30 bg-brand-orange/10 py-12">
+    <section className="border-y border-brand-orange/30 bg-brand-orange/10 py-10 sm:py-12">
       <div className="section-padding mx-auto max-w-7xl text-center">
-        <h2 className="heading-display text-3xl text-white md:text-4xl">
+        <h2 className="heading-display text-2xl text-white sm:text-3xl md:text-4xl">
           Ready to Work Together?
         </h2>
-        <div className="mt-8 flex flex-wrap justify-center gap-8 md:gap-16">
+        <div className="mt-6 grid grid-cols-2 gap-6 sm:mt-8 sm:flex sm:flex-wrap sm:justify-center md:gap-16">
           {items.map((item) => (
             <Link
               key={item.label}
@@ -663,7 +684,7 @@ function PreFooterCTA() {
 
 function Footer() {
   return (
-    <footer id="contact" className="bg-brand-dark pt-16 pb-8">
+    <footer id="contact" className="bg-brand-dark pt-12 pb-8 sm:pt-16">
       <div className="section-padding mx-auto max-w-7xl">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>

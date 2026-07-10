@@ -19,7 +19,7 @@
   }
 
   body {
-    @apply bg-brand-dark text-white antialiased;
+    @apply bg-brand-dark text-white antialiased overflow-x-hidden;
     font-family: var(--font-body);
   }
 
@@ -34,7 +34,7 @@
   }
 
   .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 xl:px-16;
+    @apply px-5 sm:px-6 lg:px-8 xl:px-16;
   }
 
   .heading-display {
